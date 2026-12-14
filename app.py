@@ -288,6 +288,10 @@ def chinalco_chancadora():
 def manual_html_guia_rapida_hp400():
     return render_template('manual_html_guia_rapida_hp400.html')
 
+@app.route('/manual_html_setting_plomo_hp400')
+def manual_html_setting_plomo_hp400():
+    return render_template('manual_html_setting_plomo_hp400.html')
+
 @app.route("/chinalco_chancadora/2/guardar", methods=["POST"])
 def guardar_chinalco_hp_monitoreo():
 
@@ -432,8 +436,14 @@ def guardar_chinalco_hp_manto():
 
     conn = None
     cursor = None
+    assets_subidos = []
 
     try:
+
+        # ============================================
+        # DATOS GENERALES
+        # ============================================
+
         fecha = texto_o_none("fecha")
         equipo = texto_o_none("equipo")
         supervisor = texto_o_none("supervisor")
@@ -442,52 +452,124 @@ def guardar_chinalco_hp_manto():
             raise ValueError("La fecha es obligatoria.")
 
         if equipo not in ("BR-01", "BR-02"):
-            raise ValueError("El equipo seleccionado no es válido.")
+            raise ValueError("Equipo no válido.")
 
         if not supervisor:
             raise ValueError("El supervisor es obligatorio.")
+
+        # ============================================
+        # NUEVAS MEDICIONES
+        # ============================================
+
+        tolerancia_hilos_ajuste = decimal_o_none(
+            "tolerancia_hilos_ajuste"
+        )
+
+        espesor_fulcrum = decimal_o_none(
+            "espesor_fulcrum"
+        )
+
+        espesor_seat = decimal_o_none(
+            "espesor_seat"
+        )
+
+        tolerancia_hilos_bowl = decimal_o_none(
+            "tolerancia_hilos_bowl"
+        )
+
+        # Validar valores negativos
+        mediciones = {
+            "Tolerancia hilos ajuste": tolerancia_hilos_ajuste,
+            "Espesor Fulcrum": espesor_fulcrum,
+            "Espesor Seat": espesor_seat,
+            "Tolerancia hilos Bowl": tolerancia_hilos_bowl
+        }
+
+        for nombre, valor in mediciones.items():
+
+            if valor is not None and valor < 0:
+                raise ValueError(
+                    f"{nombre} no puede ser negativo."
+                )
+
+        # ============================================
+        # ARCHIVOS CLOUDINARY
+        # ============================================
+
+        archivos = obtener_archivos_validos()
+
+        # ============================================
+        # CONEXIÓN POSTGRESQL
+        # ============================================
 
         conn = get_db_connection()
         cursor = conn.cursor()
 
         cursor.execute("""
             INSERT INTO chinalco_hp_manto (
+
                 fecha,
                 equipo,
                 supervisor,
+
                 anillo_ajuste_estado,
                 main_frame_pin_estado,
                 fulcrum_liner_estado,
                 seat_liner_estado,
+
                 bowl_estado,
                 manto_bowl_estado,
                 head_estado,
                 manto_head_estado,
                 feed_plate_estado,
+
+                tolerancia_hilos_ajuste,
+                espesor_fulcrum,
+                espesor_seat,
+                tolerancia_hilos_bowl,
+
                 observaciones
+
             )
             VALUES (
-                %s, %s, %s, %s, %s, %s, %s,
-                %s, %s, %s, %s, %s, %s
+                %s, %s, %s,
+                %s, %s, %s, %s,
+                %s, %s, %s, %s, %s,
+                %s, %s, %s, %s,
+                %s
             )
             RETURNING id;
         """, (
+
             fecha,
             equipo,
             supervisor,
+
             texto_o_none("anillo_ajuste_estado"),
             texto_o_none("main_frame_pin_estado"),
             texto_o_none("fulcrum_liner_estado"),
             texto_o_none("seat_liner_estado"),
+
             texto_o_none("bowl_estado"),
             texto_o_none("manto_bowl_estado"),
             texto_o_none("head_estado"),
             texto_o_none("manto_head_estado"),
             texto_o_none("feed_plate_estado"),
+
+            tolerancia_hilos_ajuste,
+            espesor_fulcrum,
+            espesor_seat,
+            tolerancia_hilos_bowl,
+
             texto_o_none("observaciones")
+
         ))
 
         registro_id = cursor.fetchone()[0]
+
+        # ============================================
+        # SUBIR EVIDENCIAS A CLOUDINARY
+        # ============================================
 
         assets_subidos = subir_archivos_cloudinary(
             cursor=cursor,
@@ -497,22 +579,28 @@ def guardar_chinalco_hp_manto():
             equipo=equipo
         )
 
+        # ============================================
+        # CONFIRMAR TRANSACCIÓN
+        # ============================================
+
         conn.commit()
 
         flash(
-            f"Inspección de Head y Bowl #{registro_id} "
-            "guardada correctamente.",
+            f"Inspección #{registro_id} guardada "
+            f"correctamente con {len(assets_subidos)} archivos.",
             "success"
         )
 
-    except (ValueError, psycopg2.Error) as error:
+    except Exception as error:
 
         if conn:
             conn.rollback()
+
+        if assets_subidos:
             eliminar_assets_cloudinary(assets_subidos)
 
         app.logger.exception(
-            "Error al guardar inspección de Head y Bowl"
+            "Error al guardar inspección Head y Bowl"
         )
 
         flash(
@@ -529,7 +617,7 @@ def guardar_chinalco_hp_manto():
             conn.close()
 
     return redirect(
-        url_for("chinalco_chancadora") + "#form-head"
+        url_for("chinalco_chancadora") + "#form-manto"
     )
 
 @app.route("/chinalco_chancadora/4/guardar", methods=["POST"])
@@ -1067,7 +1155,7 @@ def chinalco_graf_br():
     import os
     import psycopg2
 
-    ALTURA_MINIMA = 65.0
+    ALTURA_MINIMA = 80.0
 
     conn = psycopg2.connect(os.environ.get('DATABASE_URL'))
     c = conn.cursor()

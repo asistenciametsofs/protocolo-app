@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Guía operativa: verificación del setting con plomo, arranque y carga</title>
+    <style>
+        :root {
+            --purple: #512394;
+            --red: #ef2b1f;
+            --navy: #172f4b;
+            --ink: #151515;
+            --muted: #62666a;
+            --line: #bfc1c4;
+            --shade: #f0f0f0;
+            --paper: #fff;
+            --bg: #e5e7ea
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            line-height: 1.35
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(23, 47, 75, .97);
+            color: #fff;
+            padding: 9px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 9px rgba(0, 0, 0, .2)
+        }
+
+        .toolbar strong {
+            font-size: 13px
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 8px
+        }
+
+        .toolbar button {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 11px;
+            background: #fff;
+            color: var(--navy);
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 270px minmax(0);
+            max-width: 1450px;
+            margin: 0 auto
+        }
+
+        .toc {
+            position: sticky;
+            top: 55px;
+            height: calc(100vh - 55px);
+            overflow: auto;
+            background: #f7f7f7;
+            border-right: 1px solid #ccd0d4;
+            padding: 18px 12px
+        }
+
+        .toc h3 {
+            margin: 0 8px 10px;
+            color: var(--navy);
+            font-size: 14px
+        }
+
+        .toc a {
+            display: block;
+            color: #33404d;
+            text-decoration: none;
+            font-size: 11px;
+            line-height: 1.3;
+            padding: 7px 8px;
+            border-radius: 5px
+        }
+
+        .toc a:hover {
+            background: #e5e8ec;
+            color: var(--purple)
+        }
+
+        .sheet {
+            background: var(--paper);
+            max-width: 1080px;
+            width: calc(100% - 32px);
+            margin: 20px auto 44px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+            padding: 54px 58px 72px
+        }
+
+        .cover {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: start;
+            gap: 24px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid var(--red);
+            margin-bottom: 30px
+        }
+
+        .logo {
+            font-size: 50px;
+            font-weight: 900;
+            letter-spacing: -3px
+        }
+
+        .cover-title {
+            text-align: right;
+            max-width: 680px
+        }
+
+        .cover-title h1 {
+            font-size: 30px;
+            line-height: 1.12;
+            margin: 0;
+            color: #111
+        }
+
+        .cover-title p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .manual-section {
+            scroll-margin-top: 68px;
+            padding: 20px 0 32px;
+            border-bottom: 1px solid #dfe1e3
+        }
+
+        .manual-section:last-child {
+            border-bottom: 0
+        }
+
+        .section-kicker {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--red);
+            letter-spacing: .12em
+        }
+
+        .manual-section h2 {
+            font-size: 28px;
+            line-height: 1.12;
+            margin: 6px 0 4px;
+            color: #111
+        }
+
+        .manual-section h3 {
+            font-size: 18px;
+            color: var(--navy);
+            margin: 22px 0 7px
+        }
+
+        .red-rule {
+            height: 2px;
+            background: var(--red);
+            margin: 10px 0 18px
+        }
+
+        .manual-section p {
+            font-size: 15px;
+            margin: 7px 0
+        }
+
+        .numbered {
+            padding-left: 14px;
+            border-left: 3px solid #d8d8d8
+        }
+
+        .warning {
+            margin: 14px 0;
+            padding: 12px 14px;
+            background: #fee9e6;
+            border: 1px solid #f4a49c;
+            border-left: 7px solid var(--red);
+            color: #651f18
+        }
+
+        .note {
+            margin: 12px 0;
+            padding: 11px 13px;
+            background: #f0eafb;
+            border-left: 6px solid var(--purple)
+        }
+
+        .table-wrap {
+            overflow: auto;
+            margin: 18px 0 24px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 620px;
+            font-size: 14px
+        }
+
+        th {
+            background: var(--purple);
+            color: #fff;
+            text-align: left;
+            padding: 9px 11px;
+            border: 1px solid #fff;
+            font-size: 14px
+        }
+
+        td {
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            vertical-align: top
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--shade)
+        }
+
+        td:first-child {
+            font-weight: 700
+        }
+
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 18px 0
+        }
+
+        .diagram {
+            border: 1px solid #bbb;
+            background: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: zoom-in
+        }
+
+        .diagram img {
+            display: block;
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, .88);
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .modal img {
+            max-width: 96%;
+            max-height: 94%;
+            object-fit: contain;
+            background: #fff
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 22px;
+            top: 12px;
+            background: none !important;
+            color: #fff !important;
+            font-size: 34px
+        }
+
+        .hp-box {
+            background: #fee3df;
+            border: 1px solid var(--red)
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                display: block
+            }
+
+            .toc {
+                position: relative;
+                top: 0;
+                height: auto;
+                max-height: 250px;
+                border-right: 0;
+                border-bottom: 1px solid #ccc
+            }
+
+            .sheet {
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+                padding: 30px 18px
+            }
+
+            .cover {
+                grid-template-columns: 1fr
+            }
+
+            .cover-title {
+                text-align: left
+            }
+
+            .logo {
+                font-size: 42px
+            }
+
+            .manual-section h2 {
+                font-size: 23px
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .toolbar,
+            .toc {
+                display: none
+            }
+
+            .layout {
+                display: block
+            }
+
+            .sheet {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                box-shadow: none;
+                padding: 12mm
+            }
+
+            .manual-section {
+                break-inside: auto
+            }
+
+            .table-wrap {
+                overflow: visible
+            }
+
+            table {
+                min-width: 0;
+                font-size: 10pt
+            }
+
+            .diagram {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="toolbar"><strong>Guía operativa: verificación del setting con plomo, arranque y carga</strong>
+        <div class="toolbar-actions"><button onclick="window.print()">Imprimir</button></div>
+    </header>
+    <div class="container">
+        <a href="/chinalco" class="btn-back">← Volver al inicio</a>
+    </div>
+    <div class="layout">
+        <!-- <nav class="toc">
+            <h3>Contenido</h3><a href="#seccion-1">Guía operativa · HP400 CR01 / CR02 · Planta pebbles
+                CaaS-Chinalco</a><a href="#seccion-2">Guía operativa · HP400 CR01 / CR02 · Planta pebbles
+                CaaS-Chinalco</a><a href="#seccion-3">Guía operativa · HP400 CR01 / CR02 · Planta pebbles
+                CaaS-Chinalco</a>
+        </nav> -->
+        <main class="sheet">
+            <header class="cover">
+                <div class="logo">Metso</div>
+                <div class="cover-title">
+                    <h1>Guía operativa: verificación del setting con plomo, arranque y carga</h1>
+                    <p style="color: red;">Trituradoras cónicas Nordberg HP400 (cabeza corta, cavidad SH coarse) · CR01
+                        y CR02 · CaaS-Chinalco</p>
+                </div>
+            </header>
+            <section id="seccion-1" class="manual-section">
+
+
+                <h2 class="numbered">1. Por qué medir con plomo</h2>
+                <p>El IC70C calcula el setting a partir del ajuste acumulado del tazón. Si no se registra un cambio de
+
+                    revestimientos o la calibración se pierde, la lectura del IC70C se aleja del setting real.
+                    <strong>La pasada
+                        de
+                        plomo es la medida real del CSS </strong>y sirve para confirmar o corregir el IC70C.<br>
+                    Metso (TTM-8003-L) indica: fijar un trozo de plomo al extremo de una soga o alambre firme e
+                    introducirlo lentamente en la cavidad con la trituradora funcionando vacía. <strong>El mejor momento
+                        es
+                        justo después de que el material salió de la cavidad</strong>, porque sin carga la cabeza gira a
+                    alta
+                    velocidad y puede marcar mal el plomo.</p>
+                <h2 class="numbered">2. Seguridad</h2>
+                <p>• Hacer la medición <strong>solo desde el punto de medición designado</strong>, con baranda y EPP
+                    completo.
+
+                    Nunca inclinarse sobre la tolva ni introducir manos o herramientas en la cavidad.
+                    <br>• Comunicación por radio con sala de control en todo momento: cada paso (cortar carga, parar,
+
+                    arrancar, alimentar) se pide y se confirma.
+                    <br>• La soga nunca se enrolla en la mano ni se amarra al cuerpo. Si el plomo queda atrapado,
+                    soltar la soga. Atar el extremo libre a la baranda.
+                    <br>• Usar plomo más grueso que el setting esperado (30–40 mm para un CSS de 14–16 mm) y más
+                    chico que la abertura de alimentación. No usar zinc: es demasiado duro y no marca bien el
+                    setting (Metso).
+                    <br>• Doble despeje hidráulico de la cámara: antes del giro del bowl (paso E) y después del giro,
+
+                    antes de arrancar el motor (paso G). Nunca arrancar el motor principal con la cámara cargada.
+                    (cid:127) No dejar la chancadora más de 30 min sin carga (TTM-8003-L).
+                </p>
+                <h2 class="numbered">3. Procedimiento de medición y ajuste del setting</h2>
+                <p>Paso Qué hace el operador Detalle / criterio</p>
+                <p>A. Preparar amarrado a la soga, vernier y formato de</p>
+                <p>B. Cortar carga Pide por radio cortar la alimentación.</p>
+                <p>C. Pasada Medir con vernier el espesor mínimo del plomo.</p>
+                <p>inicial Registrar.</p>
+                <p>D. Parar Pide parar la chancadora. Esperar que el head se detenga por completo.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Objetivo</th>
+                                <th>Medir el setting real (CSS) antes y después de cada ajuste, y arrancar y cargar
+                                    la<br>chancadora sin dañar bujes, revestimientos ni cabezal.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Alcance</td>
+                                <td>Personal de operaciones de la planta pebbles y supervisión Metso. Aplica a CR01
+                                    (BR-01) y<br>CR02 (BR-02).</td>
+                            </tr>
+                            <tr>
+                                <td>Referencias</td>
+                                <td>Metso TTM-8003-L (operación), TTM-8002-L (lubricación), TTM-8004-L
+                                    (revestimientos),<br>TTM-8006-L (unidad hidráulica), guía rápida TTM-31048-B, plano
+                                    D100001249 rev. 02.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paso</th>
+                                <th>Qué hace el operador</th>
+                                <th>Detalle / criterio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A. Preparar</td>
+                                <td>Va al punto de medición con el plomo<br>amarrado a la soga, vernier y formato
+                                    de<br>registro.</td>
+                                <td>Anotar el setting que muestra el IC70C y la<br>potencia antes de cortar carga.</td>
+                            </tr>
+                            <tr>
+                                <td>B. Cortar carga</td>
+                                <td>Pide por radio cortar la alimentación.</td>
+                                <td>La chancadora sigue girando y triturando el<br>material residual.</td>
+                            </tr>
+                            <tr>
+                                <td>C. Pasada<br>inicial</td>
+                                <td>Cuando el material residual (choke feed) va<br>desapareciendo, baja el plomo hasta
+                                    la zona<br>de descarga y lo retira.</td>
+                                <td>Medir con vernier el espesor mínimo del plomo.<br>Registrar.</td>
+                            </tr>
+                            <tr>
+                                <td>D. Parar</td>
+                                <td>Pide parar la chancadora.</td>
+                                <td>Esperar que el head se detenga por completo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="seccion-2" class="manual-section">
+                <div class="section-kicker">SECCIÓN 02</div>
+                <h2>Guía operativa · HP400 CR01 / CR02 · Planta pebbles CaaS-Chinalco</h2>
+                <div class="red-rule"></div>
+                <p>Paso Qué hace el operador Detalle / criterio</p>
+                <p>Con la chancadora detenida y el head Objetivo: que el bowl gire sin carga radial ni</p>
+                <p>sin giro, solicitar a sala de control el ciclo fricción mineral–revestimiento (evita</p>
+                <p>de despeje (clearing) desde el IC70C: los sobrecarga del motor hidráulico de ajuste y daño</p>
+                <p>cilindros de protección elevan el anillo de en roscas). Al terminar, el anillo debe reasentar</p>
+                <h3>ajuste y el bowl, abren la cavidad y el en los 6 pasadores; verificar presión de</h3>
+                <p>material retenido entre manto y liberación B2 105–115 bar y de sujeción B6</p>
+                <p>revestimiento del tazón cae a la descarga. 165–193 bar, sin alarmas hidráulicas.</p>
+                <p>Desbloquear el tazón, girar el bowl desde el Confirmar en el IC70C la presión de bloqueo</p>
+                <p>IC70C hasta el setting requerido y volver a restablecida (165–193 bar) y que el bowl giró sin</p>
+                <p>bloquear. trabarse ni ruido anormal.</p>
+                <p>G. 2.º despeje giro del bowl y antes de arrancar el</p>
+                <p>hidráulico motor principal. Desde el punto de</p>
+                <p>(post-ajuste) medición, confirmar visualmente que la</p>
+                <p>Vuelve al punto de medición y pide arrancar de corriente anormales. Pasar el plomo aprox. 1</p>
+                <p>H. Arrancar la chancadora (lubricación y temperatura min después de que el head empieza a girar, con
+                </p>
+                <p>dentro de permisivos). el contraeje a velocidad normal (≈ 950 rpm).</p>
+                <p>I. Pasada de Con la chancadora girando y antes de</p>
+                <h3>verificación alimentar, baja el plomo y lo retira.</h3>
+                <p>J. Corregir Registrar el valor medido y el del IC70C (antes y</p>
+                <p>IC70C después de calibrar).</p>
+                <p>K. Alimentar Pide alimentar de forma gradual (punto 5).</p>
+                <p>Puntos de medición: lo ideal según Metso es medir en 4 puntos alrededor de la cavidad. En el edificio
+                    de chancado</p>
+                <p>solo hay acceso a 2 puntos: medir en los dos cuando el tiempo lo permita; si no, al menos en uno. Si
+                    los dos puntos</p>
+                <p>difieren en más de 1 mm, informar a supervisión (puede indicar anillo de ajuste inclinado o desgaste
+                    desigual de</p>
+                <p>revestimientos).</p>
+                <p>Setting de trabajo CaaS: 14–16 mm. Mínimo Metso para la cavidad SH coarse: 10 mm. Cerrar o</p>
+                <p>abrir de 1 mm por vez y esperar a que la potencia se estabilice antes del siguiente paso. Con</p>
+                <p>material abrasivo, Metso recomienda ajustes pequeños y frecuentes durante el día en lugar de</p>
+                <p>un ajuste grande: el producto sale más uniforme en forma y granulometría, y un ajuste grande</p>
+                <p>tiende a desestabilizar el circuito.</p>
+                <p class="numbered">4. Arranque después de una parada larga: no arrancar con aceite</p>
+                <p>frío</p>
+                <p>Con aceite frío la película de aceite en los bujes no se forma bien. Arrancar y cargar la chancadora
+                </p>
+                <p>en esa condición es una causa directa de agarrotamiento de bujes (excéntrica y eje principal).</p>
+                <p>(cid:127) Encender calefactores y recircular el aceite con la bomba de lubricación (chancadora</p>
+                <h3>parada) el tiempo necesario hasta que el tanque llegue a ≥ 27 °C.</h3>
+                <p>(cid:127) Recién entonces arrancar la chancadora y dejarla girar en vacío para seguir calentando el
+                    aceite.</p>
+                <p>(cid:127) Alimentar solo con el retorno ≥ 38 °C (inicio del rango preferido Metso 38–54 °C; 46 °C es
+                    la</p>
+                <p>temperatura ideal).</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paso</th>
+                                <th>Qué hace el operador</th>
+                                <th>Detalle / criterio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>E. 1.er<br>despeje<br>hidráulico<br>(pre-ajuste)</td>
+                                <td>Con la chancadora detenida y el head<br>sin giro, solicitar a sala de control el
+                                    ciclo<br>de despeje (clearing) desde el IC70C: los<br>cilindros de protección elevan
+                                    el anillo de<br>ajuste y el bowl, abren la cavidad y el<br>material retenido entre
+                                    manto y<br>revestimiento del tazón cae a la descarga.</td>
+                                <td>Objetivo: que el bowl gire sin carga radial ni<br>fricción mineral–revestimiento
+                                    (evita<br>sobrecarga del motor hidráulico de ajuste y daño<br>en roscas). Al
+                                    terminar, el anillo debe reasentar<br>en los 6 pasadores; verificar presión
+                                    de<br>liberación B2 105–115 bar y de sujeción B6<br>165–193 bar, sin alarmas
+                                    hidráulicas.</td>
+                            </tr>
+                            <tr>
+                                <td>F. Ajustar<br>setting</td>
+                                <td>Desbloquear el tazón, girar el bowl desde el<br>IC70C hasta el setting requerido y
+                                    volver a<br>bloquear.</td>
+                                <td>Confirmar en el IC70C la presión de bloqueo<br>restablecida (165–193 bar) y que el
+                                    bowl giró sin<br>trabarse ni ruido anormal.</td>
+                            </tr>
+                            <tr>
+                                <td>G. 2.º despeje<br>hidráulico<br>(post-ajuste)</td>
+                                <td>Repetir el ciclo de despeje después del<br>giro del bowl y antes de arrancar
+                                    el<br>motor principal. Desde el punto de<br>medición, confirmar visualmente que
+                                    la<br>cavidad quedó libre.</td>
+                                <td>Durante el giro se desprende mineral adherido a<br>la tolva, cono de alimentación y
+                                    parte alta del<br>revestimiento, que cae y empaqueta la zona<br>de descarga (CSS).
+                                    Arrancar con la cámara<br>cargada exige al motor un torque de arranque<br>muy por
+                                    encima del nominal (corriente cercana a<br>la de rotor bloqueado), con riesgo de
+                                    disparo por<br>sobrecorriente, patinaje y desgaste de correas,<br>impacto sobre
+                                    piñón–corona y carga sobre los<br>bujes antes de formarse la película de aceite.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H. Arrancar</td>
+                                <td>Vuelve al punto de medición y pide arrancar<br>la chancadora (lubricación y
+                                    temperatura<br>dentro de permisivos).</td>
+                                <td>Verificar arranque normal: aceleración sin picos<br>de corriente anormales. Pasar el
+                                    plomo aprox. 1<br>min después de que el head empieza a girar, con<br>el contraeje a
+                                    velocidad normal (≈ 950 rpm).<br>Tiempo referencial.</td>
+                            </tr>
+                            <tr>
+                                <td>I. Pasada de<br>verificación</td>
+                                <td>Con la chancadora girando y antes de<br>alimentar, baja el plomo y lo retira.</td>
+                                <td>Debe coincidir con el setting objetivo ± 1 mm.</td>
+                            </tr>
+                            <tr>
+                                <td>J. Corregir<br>IC70C</td>
+                                <td>Si el plomo difiere del IC70C en más de 1<br>mm, informar para calibrar el setting
+                                    en el<br>IC70C con el valor medido.</td>
+                                <td>Registrar el valor medido y el del IC70C (antes y<br>después de calibrar).</td>
+                            </tr>
+                            <tr>
+                                <td>K. Alimentar</td>
+                                <td>Pide alimentar de forma gradual (punto 5).</td>
+                                <td>Llevar la cavidad sobre el mínimo y la potencia<br>al rango normal.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="seccion-3" class="manual-section">
+                <div class="section-kicker">SECCIÓN 03</div>
+                <h2>Guía operativa · HP400 CR01 / CR02 · Planta pebbles CaaS-Chinalco</h2>
+                <div class="red-rule"></div>
+                <p>(cid:127) Nunca arrancar con el drenaje bajo 16 °C.</p>
+                <p class="numbered">5. Llegar a la potencia de forma gradual</p>
+                <p>Cargar la chancadora de golpe exige a los bujes antes de que se estabilicen la temperatura y la</p>
+                <p>película de aceite. Después de cada arranque, subir la potencia por etapas.</p>
+                <p>Tiempo desde que se alimenta Potencia objetivo Condición para pasar al siguiente</p>
+                <p>0–5 min ≈ 150 kW (50 %)</p>
+                <p>5–10 min ≈ 225 kW (75 %)</p>
+                <p>10–15 min 255–285 kW (85–95 %) Operación normal</p>
+                <p>Con el aceite bajo 38 °C no pasar del 50 %. Los tiempos son una práctica recomendada; el escalonado
+                    50/75/100 %</p>
+                <p>sigue el criterio de rodaje Metso.</p>
+                <p class="numbered">6. Operación estable: cavidad llena y sin picos</p>
+                <p>(cid:127) Nivel de cavidad: mínimo 40 %, objetivo 60–80 %. Metso pide alimentación a cámara llena</p>
+                <p>(choke fed), con el material unos 305 mm sobre la placa de alimentación y cayendo al centro.</p>
+                <p>(cid:127) Potencia estable en 255–285 kW (85–95 %, ideal cabeza corta). Nunca bajo 40 % (120 kW) ni
+                </p>
+                <p>picos sobre 300 kW.</p>
+                <p>(cid:127) Si hay muchos picos de corriente o movimiento del anillo de ajuste: abrir el setting (o</p>
+                <p>bajar la alimentación). Es lo primero que indica Metso (TTM-8003-L); luego buscar la causa.</p>
+                <p>(cid:127) Causas a revisar: alimentación descentrada o segregada, exceso de finos, material</p>
+                <p>sobredimensionado, humedad, inchancables (jebes) y estado del manto.</p>
+                <p>(cid:127) La cámara llena reparte la carga en todo el perímetro del manto: evita golpes, rebote del
+                    anillo y</p>
+                <p>cargas concentradas en el cabezal.</p>
+                <p class="numbered">7. Valores de referencia HP400 CaaS</p>
+                <p>Parámetro Valor Dónde se lee</p>
+                <p>Potencia 255–285 kW ideal · mín. 120 · picos &lt; 300 IC70C</p>
+                <p>Setting (CSS) 14–16 mm · mín. 10 mm IC70C / plomo</p>
+                <p>Nivel de cavidad 60–80 % · mín. 40 % IC70C</p>
+                <p>T° tanque para arrancar ≥ 27 °C IC70C / display A3</p>
+                <p>T° retorno para alimentar ≥ 38 °C · rango 38–54 · 55 parar alim. · 60 parar IC70C / display A4</p>
+                <p>Retorno – tanque ≤ 5 °C (vent. apagado) · ≤ 8 °C (encendido) Calculado</p>
+                <p>Presión de contraeje 0.9–4.0 bar · parada &lt; 0.8 bar IC70C</p>
+                <p>Sujeción B6 / Liberación B2 165–193 bar / 105–115 bar Display unidad hidráulica</p>
+                <p>Tiempo sin carga Máx. 30 min —</p>
+                <p>Altura del bowl Cambio de revestimientos a 70 mm Wincha</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tiempo desde que se alimenta</th>
+                                <th>Potencia objetivo</th>
+                                <th>Condición para pasar al siguiente</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0–5 min</td>
+                                <td>≈ 150 kW (50 %)</td>
+                                <td>Retorno ≥ 38 °C y estable · sin<br>alarmas</td>
+                            </tr>
+                            <tr>
+                                <td>5–10 min</td>
+                                <td>≈ 225 kW (75 %)</td>
+                                <td>Retorno – tanque ≤ 5 °C · cavidad<br>sobre el mínimo</td>
+                            </tr>
+                            <tr>
+                                <td>10–15 min</td>
+                                <td>255–285 kW (85–95 %)</td>
+                                <td>Operación normal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parámetro</th>
+                                <th>Valor</th>
+                                <th>Dónde se lee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Potencia</td>
+                                <td>255–285 kW ideal · mín. 120 · picos &lt; 300</td>
+                                <td>IC70C</td>
+                            </tr>
+                            <tr>
+                                <td>Setting (CSS)</td>
+                                <td>14–16 mm · mín. 10 mm</td>
+                                <td>IC70C / plomo</td>
+                            </tr>
+                            <tr>
+                                <td>Nivel de cavidad</td>
+                                <td>60–80 % · mín. 40 %</td>
+                                <td>IC70C</td>
+                            </tr>
+                            <tr>
+                                <td>T° tanque para arrancar</td>
+                                <td>≥ 27 °C</td>
+                                <td>IC70C / display A3</td>
+                            </tr>
+                            <tr>
+                                <td>T° retorno para alimentar</td>
+                                <td>≥ 38 °C · rango 38–54 · 55 parar alim. · 60 parar</td>
+                                <td>IC70C / display A4</td>
+                            </tr>
+                            <tr>
+                                <td>Retorno – tanque</td>
+                                <td>≤ 5 °C (vent. apagado) · ≤ 8 °C (encendido)</td>
+                                <td>Calculado</td>
+                            </tr>
+                            <tr>
+                                <td>Presión de contraeje</td>
+                                <td>0.9–4.0 bar · parada &lt; 0.8 bar</td>
+                                <td>IC70C</td>
+                            </tr>
+                            <tr>
+                                <td>Sujeción B6 / Liberación B2</td>
+                                <td>165–193 bar / 105–115 bar</td>
+                                <td>Display unidad hidráulica</td>
+                            </tr>
+                            <tr>
+                                <td>Tiempo sin carga</td>
+                                <td>Máx. 30 min</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Altura del bowl</td>
+                                <td>Cambio de revestimientos a 70 mm</td>
+                                <td>Wincha</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="modal" class="modal"><button id="modal-close" class="modal-close" type="button">×</button><img
+            id="modal-img" alt="Ilustración ampliada"></div>
+    <script>const modal = document.getElementById('modal'), big = document.getElementById('modal-img'); document.querySelectorAll('.diagram').forEach(b => b.onclick = () => { big.src = b.querySelector('img').src; modal.classList.add('open') }); function closeModal() { modal.classList.remove('open'); big.removeAttribute('src') } document.getElementById('modal-close').onclick = closeModal; modal.onclick = e => { if (e.target === modal) closeModal() }; document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });</script>
+</body>
+
+</html>

@@ -275,8 +275,9 @@
         <form class="form-etapa" action="chinalco_chancadora/1/guardar" method="POST" id="form-operacion">
             <section class="seccion">
                 <div class="etapa-cabecera">
-                    <div class="seccion-titulo"><span class="etapa-numero">1</span> Medición de Altura</div>
-                    <span class="btn-chancadora activo">Tabla: chinalco_hp_operacion</span>
+                    <div class="seccion-titulo"><span class="etapa-numero">1</span> Medición de Altura <small>(medir al
+                            menos 2 veces por semana cada equipo)</small></div>
+                    <!-- <span class="btn-chancadora activo">Tabla: chinalco_hp_operacion</span> -->
                 </div>
 
                 <div class="grid3">
@@ -317,7 +318,8 @@
             </section>
         </form>
 
-        <form class="form-etapa" action="chinalco_chancadora/2/guardar" method="POST" enctype="multipart/form-data" id="form-monitoreo">
+        <form class="form-etapa" action="chinalco_chancadora/2/guardar" method="POST" enctype="multipart/form-data"
+            id="form-monitoreo">
             <section class="seccion">
                 <div class="etapa-cabecera">
                     <div class="seccion-titulo"><span class="etapa-numero">2</span> Operación y monitoreo</div>
@@ -343,8 +345,9 @@
                 </div>
 
                 <div class="grid2">
-                    <div><label style="margin-top: 40px;">Setting actual (mm)</label><input type="number" step="0.001"
-                            min="0" name="setting_actual">
+                    <div>
+                        <!-- <label style="margin-top: 40px;">Setting actual (mm)</label><input type="number" step="0.001"
+                            min="0" name="setting_actual"> -->
                         <label>Nivel de aceite de lubricación (%)</label><input type="number" step="0.1" min="0"
                             max="100" name="nivel_aceite">
                         <label>Temperatura de aceite de lubricación (°C)</label><input type="number" step="0.1"
@@ -389,7 +392,7 @@
                     <small class="ayuda">
                         Puedes seleccionar varias fotos o videos.
                         Formatos permitidos: JPG, PNG, WEBP, MP4, MOV y WEBM.
-                        Máximo recomendado: 10 archivos por registro.
+                        Máximo recomendado: 10 archivos por registro. 50 mb por archivo.
                     </small>
 
                     <div class="preview-evidencias"></div>
@@ -402,7 +405,8 @@
         </form>
 
         <!-- FORMULARIO 3: HEAD, BOWL Y BUJES -->
-        <form class="form-etapa" action="chinalco_chancadora/3/guardar" method="POST" enctype="multipart/form-data" id="form-head">
+        <form class="form-etapa" action="chinalco_chancadora/3/guardar" method="POST" enctype="multipart/form-data"
+            id="form-head">
             <section class="seccion">
                 <div class="etapa-cabecera">
                     <div class="seccion-titulo"><span class="etapa-numero">3</span> Head, Bowl y bujes</div>
@@ -428,8 +432,12 @@
                 <div class="grid3">
                     <div class="componente">
                         <h3>Hilos del anillo de ajuste</h3><img src="static/fotos_chinalco/Hilos_anillo.png"
-                            alt="Anillo de ajuste" class="imagen-referencia ampliable"><label>Estado</label><select
-                            name="anillo_ajuste_estado" class="estado-select"></select>
+                            alt="Anillo de ajuste" class="imagen-referencia ampliable"><label>Estado</label>
+                        <select name="anillo_ajuste_estado" class="estado-select"></select>
+                        <label>Espesor entre regla y anillo (feeler gauge)</label>
+                        <input type="number" step="0.001" min="0" name="Tolerancia_hilos_ajuste"
+                            placeholder="Tolerancia maxima: ?? mm">
+                        <small class="ayuda">Medir varios puntos y registra el valor más grande</small>
                     </div>
                     <div class="componente">
                         <h3>Main Frame Pin (pasador)</h3><img src="/static/fotos_chinalco/fulcrum_pas.png"
@@ -438,18 +446,30 @@
                     </div>
                     <div class="componente">
                         <h3>Fulcrum Bar</h3><img src="/static/fotos_chinalco/fulcrum_pas.png" alt="Fulcrum Liner"
-                            class="imagen-referencia ampliable"><label>Estado</label><select name="fulcrum_liner_estado"
-                            class="estado-select"></select>
+                            class="imagen-referencia ampliable">
+
+                        <label>Espesor (mm)</label>
+                        <input type="number" step="0.001" min="0" name="espesor_fulcrum"
+                            placeholder="Espesor mínimo: ?? mm">
+                        <small class="ayuda">Medida referencial: ?? mm</small>
                     </div>
                     <div class="componente">
                         <h3>Seat Liner</h3><img src="/static/fotos_chinalco/seat_liner.png" alt="Seat Liner"
-                            class="imagen-referencia ampliable"><label>Estado</label><select name="seat_liner_estado"
-                            class="estado-select"></select>
+                            class="imagen-referencia ampliable"><label>Estado de la soldadura</label><select
+                            name="seat_liner_estado" class="estado-select"></select>
+                        <label>Espesor (mm)</label>
+                        <input type="number" step="0.001" min="0" name="espesor_seat"
+                            placeholder="Espesor mínimo: ?? mm">
+                        <small class="ayuda">Medida referencial: ?? mm</small>
                     </div>
                     <div class="componente">
                         <h3>Bowl</h3><img src="/static/fotos_chinalco/bowl.png" alt="Bowl"
                             class="imagen-referencia ampliable"><label>Estado</label><select name="bowl_estado"
                             class="estado-select"></select>
+                        <label>Espesor entre regla y anillo del bowl (feeler gauge)</label>
+                        <input type="number" step="0.001" min="0" name="Tolerancia_hilos_bowl"
+                            placeholder="Tolerancia maxima: ?? mm">
+                        <small class="ayuda">Medir varios puntos y registra el valor más grande</small>
                     </div>
                     <div class="componente">
                         <h3>Manto Bowl</h3><img src="/static/fotos_chinalco/manto_bowl.png" alt="Manto Bowl"
@@ -488,7 +508,7 @@
                     <small class="ayuda">
                         Puedes seleccionar varias fotos o videos.
                         Formatos permitidos: JPG, PNG, WEBP, MP4, MOV y WEBM.
-                        Máximo recomendado: 10 archivos por registro.
+                        Máximo recomendado: 10 archivos por registro. 50 mb por archivo.
                     </small>
 
                     <div class="preview-evidencias"></div>
@@ -761,7 +781,7 @@
                     <small class="ayuda">
                         Puedes seleccionar varias fotos o videos.
                         Formatos permitidos: JPG, PNG, WEBP, MP4, MOV y WEBM.
-                        Máximo recomendado: 10 archivos por registro.
+                        Máximo recomendado: 10 archivos por registro. 50 mb por archivo.
                     </small>
 
                     <div class="preview-evidencias"></div>
@@ -774,7 +794,8 @@
         </form>
 
         <!-- FORMULARIO 5: EXCENTRICA Y TRANSMISION -->
-        <form class="form-etapa" action="chinalco_chancadora/5/guardar" method="POST" enctype="multipart/form-data" id="form-excentrica">
+        <form class="form-etapa" action="chinalco_chancadora/5/guardar" method="POST" enctype="multipart/form-data"
+            id="form-excentrica">
             <section class="seccion">
                 <div class="etapa-cabecera">
                     <div class="seccion-titulo"><span class="etapa-numero">5</span> Excéntrica y transmisión</div>
@@ -843,7 +864,7 @@
                     <small class="ayuda">
                         Puedes seleccionar varias fotos o videos.
                         Formatos permitidos: JPG, PNG, WEBP, MP4, MOV y WEBM.
-                        Máximo recomendado: 10 archivos por registro.
+                        Máximo recomendado: 10 archivos por registro. 50 mb por archivo.
                     </small>
 
                     <div class="preview-evidencias"></div>
